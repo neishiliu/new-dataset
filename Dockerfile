@@ -9,6 +9,11 @@ WORKDIR /app
 # 添加构建参数，用于识别目标平台
 ARG TARGETPLATFORM
 
+# 添加apk源
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories
+RUN apk update
+
+
 # 安装构建依赖
 RUN apk add --no-cache --virtual .build-deps \
     python3 \
@@ -25,7 +30,7 @@ RUN apk add --no-cache --virtual .build-deps \
 
 # 复制依赖文件和npm配置并安装(.npmrc中可配置国内源加速)
 COPY package.json pnpm-lock.yaml .npmrc ./
-RUN pnpm install
+RUN pnpm install --verbose
 
 # 复制源代码
 COPY . .
@@ -48,6 +53,10 @@ RUN pnpm prune --prod
 FROM pnpm-base AS runner
 WORKDIR /app
 
+# 添加apk源
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories
+RUN apk update
+
 # 只安装运行时依赖
 RUN apk add --no-cache \
     cairo \
@@ -55,6 +64,8 @@ RUN apk add --no-cache \
     jpeg \
     giflib \
     librsvg \
+    xdg-utils \
+    lynx \
     pixman
 
 # 复制package.json和.env文件

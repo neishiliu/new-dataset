@@ -55,7 +55,7 @@ export default function ActionButtons({ theme, resolvedTheme, toggleTheme, isPro
       </Tooltip>
 
       {/* Documentation - Hide below xl */}
-      <Tooltip title={t('documentation')}>
+      {/* <Tooltip title={t('documentation')}>
         <IconButton
           component="a"
           href={i18n.language === 'zh-CN' ? 'https://docs.easy-dataset.com/' : 'https://docs.easy-dataset.com/ed/en'}
@@ -66,10 +66,10 @@ export default function ActionButtons({ theme, resolvedTheme, toggleTheme, isPro
         >
           <HelpOutlineIcon fontSize="small" />
         </IconButton>
-      </Tooltip>
+      </Tooltip> */}
 
       {/* GitHub - Hide at larger tablet screens and below */}
-      <Tooltip title={t('common.visitGitHub', 'View on GitHub')}>
+      {/* <Tooltip title={t('common.visitGitHub', 'View on GitHub')}>
         <IconButton
           component="a"
           href="https://github.com/ConardLi/easy-dataset"
@@ -81,12 +81,12 @@ export default function ActionButtons({ theme, resolvedTheme, toggleTheme, isPro
         >
           <GitHubIcon fontSize="small" />
         </IconButton>
-      </Tooltip>
+      </Tooltip> */}
 
       {/* Update Checker - Hide below xl */}
-      <Box sx={{ display: { xs: 'none', xl: 'flex' } }}>
+      {/* <Box sx={{ display: { xs: 'none', xl: 'flex' } }}>
         <UpdateChecker />
-      </Box>
+      </Box> */}
     </Box>
   );
 }

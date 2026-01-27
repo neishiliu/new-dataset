@@ -38,28 +38,28 @@ function createMenu(mainWindow, clearCache) {
         { role: 'togglefullscreen', label: 'Fullscreen' }
       ]
     },
-    {
-      label: 'Help',
-      submenu: [
-        {
-          label: 'About',
-          click: () => {
-            dialog.showMessageBox(mainWindow, {
-              title: 'About Easy Dataset',
-              message: `Easy Dataset v${getAppVersion()}`,
-              detail: 'An application for creating fine-tuning datasets for large models.',
-              buttons: ['OK']
-            });
-          }
-        },
-        {
-          label: 'Visit GitHub',
-          click: () => {
-            shell.openExternal('https://github.com/ConardLi/easy-dataset');
-          }
-        }
-      ]
-    },
+    // {
+    //   label: 'Help',
+    //   submenu: [
+    //     {
+    //       label: 'About',
+    //       click: () => {
+    //         dialog.showMessageBox(mainWindow, {
+    //           title: 'About YiZhi Dataset',
+    //           message: `YiZhi Dataset v${getAppVersion()}`,
+    //           detail: 'An application for creating fine-tuning datasets for large models.',
+    //           buttons: ['OK']
+    //         });
+    //       }
+    //     },
+    //     {
+    //       label: 'Visit GitHub',
+    //       click: () => {
+    //         shell.openExternal('https://github.com/ConardLi/easy-dataset');
+    //       }
+    //     }
+    //   ]
+    // },
     {
       label: 'More',
       submenu: [
