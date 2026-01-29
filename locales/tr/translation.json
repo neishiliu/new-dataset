@@ -348,7 +348,7 @@
     "splitTextError": "Metin bölme hatası",
     "deleteChunkFailed": "Metin bloğu silinemedi",
     "deleteChunkError": "Metin bloğu silinirken hata",
-    "selectModelFirst": "Lütfen önce bir model seçin, üst gezinme çubuğundan seçebilirsiniz",
+    "selectModelFirst": "Lütfen önce bir model seçin, sol gezinme çubuğundan seçebilirsiniz",
     "modelNotAvailable": "Seçilen model kullanılamıyor, lütfen tekrar seçin",
     "generateQuestionsFailed": "{{chunkId}} bloğu için soru üretilemedi",
     "questionsGenerated": "{{total}} soru üretildi",

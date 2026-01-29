@@ -354,7 +354,7 @@
     "splitTextError": "Error splitting text",
     "deleteChunkFailed": "Failed to delete text chunk",
     "deleteChunkError": "Error deleting text chunk",
-    "selectModelFirst": "Please select a model first, you can select from the top navigation bar",
+    "selectModelFirst": "Please select a model first, you can select from the left navigation bar",
     "modelNotAvailable": "Selected model is not available, please select again",
     "generateQuestionsFailed": "Failed to generate questions for chunk {{chunkId}}",
     "questionsGenerated": "{{total}} questions generated",
