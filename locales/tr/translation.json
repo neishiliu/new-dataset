@@ -307,6 +307,7 @@
     "deleteSuccess": "Proje başarıyla silindi",
     "deleteFailed": "Proje silinemedi",
     "backToHome": "Ana Sayfaya Dön",
+    "backToWorkspace": "Proje Alanına Dön",
     "deleteConfirmTitle": "Silmeyi Onayla"
   },
   "textSplit": {

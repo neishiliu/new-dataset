@@ -97,11 +97,11 @@ export default function ProjectLayout({ children, params }) {
   }
 
   return (
-    <>
+    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
       <Navbar projects={projects} currentProject={projectId} />
-      <Box component="main" sx={{ pt: 2 }}>
+      <Box component="main" sx={{ flex: 1 }}>
         {children}
       </Box>
-    </>
+    </Box>
   );
 }

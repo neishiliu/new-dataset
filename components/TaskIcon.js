@@ -103,12 +103,12 @@ export default function TaskIcon({ projectId, theme }) {
         onClick={handleOpenTaskList}
         size="small"
         sx={{
-          bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.15)',
+          bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.05)' : 'rgba(0, 0, 0, 0.15)',
           color: theme.palette.mode === 'dark' ? 'inherit' : 'white',
           p: 1,
           borderRadius: 1.5,
           '&:hover': {
-            bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.25)'
+            bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(0, 0, 0, 0.25)'
           }
         }}
       >

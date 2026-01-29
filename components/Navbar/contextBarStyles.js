@@ -7,31 +7,33 @@ import { alpha } from '@mui/material';
 
 // ===== 主容器样式 =====
 export const getContextBarPaperStyles = theme => ({
-  position: 'absolute',
-  top: 64, // Below navbar
-  left: 0,
-  zIndex: 1100,
-  borderBottom: 1,
-  borderColor: 'divider',
-  bgcolor:
-    theme.palette.mode === 'dark'
-      ? alpha(theme.palette.background.paper, 0.9)
-      : alpha(theme.palette.background.paper, 0.95),
-  backdropFilter: 'blur(16px)',
-  WebkitBackdropFilter: 'blur(16px)',
-  px: { xs: 2, sm: 3, md: 4 },
-  py: { xs: 1.25, sm: 1.5 },
+  padding: '20px 12px 0 8px',
   transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-  boxShadow: theme.palette.mode === 'dark' ? '0 1px 3px rgba(0, 0, 0, 0.2)' : '0 1px 3px rgba(0, 0, 0, 0.08)',
   width: 'auto'
 });
 
 export const contextBarContainerStyles = {
   display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'stretch',
+  gap: 1.25,
+  width: '100%'
+};
+
+export const contextBarHeaderStyles = {
+  display: 'flex',
   alignItems: 'center',
-  gap: { xs: 1, sm: 1.5, md: 2 },
-  flexWrap: 'nowrap',
-  width: 'auto'
+  gap: 0.75,
+  cursor: 'pointer',
+  color: 'text.secondary',
+  px: 0.5,
+  '&:hover': {
+    color: 'text.primary'
+  }
+};
+
+export const contextBarHeaderTextStyles = {
+  fontWeight: 600
 };
 
 // ===== 选择器容器样式 =====

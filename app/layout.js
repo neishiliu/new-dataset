@@ -1,8 +1,11 @@
 import './globals.css';
 import ThemeRegistry from '@/components/ThemeRegistry';
 import I18nProvider from '@/components/I18nProvider';
+import RouteChangeNotifier from '@/components/RouteChangeNotifier';
+import RedirectHandler from '@/components/RedirectHandler';
 import { Toaster } from 'sonner';
 import { Provider } from 'jotai';
+import { Suspense } from 'react';
 
 export const metadata = {
   title: 'YiZhi Dataset',
@@ -19,6 +22,10 @@ export default function RootLayout({ children }) {
         <Provider>
           <ThemeRegistry>
             <I18nProvider>
+              <Suspense fallback={null}>
+                <RedirectHandler />
+              </Suspense>
+              <RouteChangeNotifier />
               {children}
               <Toaster richColors position="top-right" duration={1000} />
             </I18nProvider>

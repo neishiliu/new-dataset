@@ -36,6 +36,8 @@ RUN pnpm install --verbose
 COPY . .
 
 # 根据目标平台设置Prisma二进制目标并构建应用
+# 设置 Node.js 内存限制以避免构建时内存溢出
+ENV NODE_OPTIONS=--max-old-space-size=4096
 RUN if [ "$TARGETPLATFORM" = "linux/arm64" ]; then \
         echo "Configuring for ARM64 platform"; \
         sed -i 's/binaryTargets = \[.*\]/binaryTargets = \["linux-musl-arm64-openssl-3.0.x"\]/' prisma/schema.prisma; \

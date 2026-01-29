@@ -114,3 +114,87 @@ main {
 [data-theme='dark'] .hover-card:hover {
   box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
 }
+
+/* 菜单分组标题样式 */
+.ant-menu-inline .ant-menu-item-group .ant-menu-item-group-title {
+  font-size: 14px;
+  line-height: 24px;
+  margin: 4px 0 4px 34px;
+}
+
+/* 菜单项通用样式 */
+.ant-menu.ant-menu-root {
+  padding: 20px 12px 0 8px;
+}
+.ant-menu.ant-menu-root .ant-menu-item {
+  border-left: 4px solid rgba(0, 0, 0, 0);
+  margin: 0;
+  border-radius: 0;
+  width: 100%;
+}
+
+/* 菜单项文本样式 */
+.ant-menu.ant-menu-root .ant-menu-item .ant-menu-title-content {
+  font-size: 14px;
+  line-height: 14px;
+}
+.ant-menu-submenu .ant-menu-sub .ant-menu-title-content {
+  padding-left: 16px;
+}
+.ant-menu .ant-menu-item {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+} 
+
+/* 菜单项图标样式 */
+.ant-menu-item .ant-menu-item-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+.ant-menu.ant-menu-root .ant-menu-submenu-title .ant-menu-item-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+.ant-menu-inline-collapsed >.ant-menu-submenu>.ant-menu-submenu-title .ant-menu-item-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px!important;
+}
+
+/* 选中菜单项样式 */
+.ant-menu.ant-menu-root .ant-menu-item.ant-menu-item-selected {
+  border-left: 4px solid #1F76CB;
+  background: #e5ecf8;
+  color:#1F76CB;
+}
+
+.ant-menu-light:not(.ant-menu-horizontal) .ant-menu-submenu-title:hover {
+  background-color: unset!important;
+}
+.ant-menu-light:not(.ant-menu-horizontal) .ant-menu-item:not(.ant-menu-item-selected):hover {
+  background-color: unset!important;
+}
+.ant-menu-light.ant-menu-inline .ant-menu-sub.ant-menu-inline {
+  background-color: unset!important;
+}
+.ant-menu-light .ant-menu-submenu-selected>.ant-menu-submenu-title {
+  color: #1F76CB!important;
+}
+
+.ant-menu .ant-menu-submenu-expand-icon {
+  inset-inline-end: 6px!important;
+}
+
+.ant-menu-submenu-open>.ant-menu-submenu-title .ant-menu-submenu-expand-icon {
+  transform-origin: 6px 3px;
+  transform: rotate(180deg)!important;
+}
+.ant-menu-submenu-popup .ant-menu-vertical.ant-menu-sub {
+  padding: 6px!important;
+}
+.ant-menu-submenu-popup >.ant-menu .ant-menu-item {
+  border-radius: 0!important;
+}

@@ -1,152 +1,269 @@
 'use client';
 
-import React, { useState } from 'react';
-import { AppBar, Toolbar, Box, IconButton, useTheme as useMuiTheme, Tooltip, useMediaQuery } from '@mui/material';
+import React, { useMemo, useState, useEffect } from 'react';
+import { Box, IconButton, Tooltip, useTheme as useMuiTheme } from '@mui/material';
+import { Layout, Menu } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
+import Link from 'next/link';
+import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import MenuIcon from '@mui/icons-material/Menu';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import TokenOutlinedIcon from '@mui/icons-material/TokenOutlined';
+import QuestionAnswerOutlinedIcon from '@mui/icons-material/QuestionAnswerOutlined';
+import DatasetOutlinedIcon from '@mui/icons-material/DatasetOutlined';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
+import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
+import StorageIcon from '@mui/icons-material/Storage';
+import ChatIcon from '@mui/icons-material/Chat';
+import ImageIcon from '@mui/icons-material/Image';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 
 // 样式
 import * as styles from './styles';
 
 // 子组件
-import Logo from './Logo';
 import ActionButtons from './ActionButtons';
-import NavigationTabs from './NavigationTabs';
-import MobileDrawer from './MobileDrawer';
-import DesktopMenus from './DesktopMenus';
 import ContextBar from './ContextBar';
 
+const { Sider } = Layout;
+
 export default function Navbar({ projects = [], currentProject }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const pathname = usePathname();
   const theme = useMuiTheme();
   const { resolvedTheme, setTheme } = useTheme();
   const isProjectDetail = pathname.includes('/projects/') && pathname.split('/').length > 3;
 
-  // 检测移动设备
-  const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
-
-  // 移动端抽屉状态
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [expandedMenu, setExpandedMenu] = useState(null);
-
-  // 桌面端菜单状态
-  const [menuState, setMenuState] = useState({ anchorEl: null, menuType: null });
-
-  // ContextBar 悬浮状态
-  const [contextBarHovered, setContextBarHovered] = useState(false);
-
-  const handleMenuOpen = (event, menuType) => {
-    setMenuState({ anchorEl: event.currentTarget, menuType });
-  };
-
-  const handleMenuClose = () => {
-    setMenuState({ anchorEl: null, menuType: null });
-  };
-
-  const isMenuOpen = menuType => menuState.menuType === menuType;
-
-  const toggleDrawer = () => {
-    setDrawerOpen(!drawerOpen);
-    setExpandedMenu(null);
-  };
-
-  const toggleMobileSubmenu = menuType => {
-    setExpandedMenu(expandedMenu === menuType ? null : menuType);
-  };
+  const [collapsed, setCollapsed] = useState(false);
+  const [openKeys, setOpenKeys] = useState([]);
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
   };
 
+  const selectedKey = useMemo(() => {
+    if (!currentProject) {
+      return '';
+    }
+    if (pathname.includes('/text-split')) {
+      return `/projects/${currentProject}/text-split`;
+    }
+    if (pathname.includes('/images')) {
+      return `/projects/${currentProject}/images`;
+    }
+    if (pathname.includes('/distill')) {
+      return `/projects/${currentProject}/distill`;
+    }
+    if (pathname.includes('/questions')) {
+      return `/projects/${currentProject}/questions`;
+    }
+    if (pathname.includes('/datasets')) {
+      return `/projects/${currentProject}/datasets`;
+    }
+    if (pathname.includes('/multi-turn')) {
+      return `/projects/${currentProject}/multi-turn`;
+    }
+    if (pathname.includes('/image-datasets')) {
+      return `/projects/${currentProject}/image-datasets`;
+    }
+    if (pathname.includes('/settings')) {
+      return `/projects/${currentProject}/settings`;
+    }
+    if (pathname.includes('/playground')) {
+      return `/projects/${currentProject}/playground`;
+    }
+    if (pathname === '/dataset-square') {
+      return '/dataset-square';
+    }
+    return '';
+  }, [currentProject, pathname]);
+
+  const defaultOpenKeys = useMemo(() => {
+    if (selectedKey.includes('/text-split') || selectedKey.includes('/images')) {
+      return ['source'];
+    }
+    if (selectedKey.includes('/datasets') || selectedKey.includes('/multi-turn') || selectedKey.includes('/image-datasets')) {
+      return ['datasets'];
+    }
+    if (selectedKey.includes('/settings') || selectedKey.includes('/playground') || selectedKey === '/dataset-square') {
+      return ['more'];
+    }
+    return [];
+  }, [selectedKey]);
+
+  useEffect(() => {
+    if (collapsed) {
+      setOpenKeys([]);
+      return;
+    }
+    setOpenKeys(defaultOpenKeys);
+  }, [collapsed, defaultOpenKeys]);
+
+  const menuItems = useMemo(() => {
+    if (!isProjectDetail) {
+      return [];
+    }
+    return [
+      {
+        key: 'source',
+        icon: <DescriptionOutlinedIcon fontSize="small" />,
+        label: t('common.dataSource'),
+        children: [
+          {
+            key: `/projects/${currentProject}/text-split`,
+            label: <Link href={`/projects/${currentProject}/text-split`}>{t('textSplit.title')}</Link>
+          },
+          {
+            key: `/projects/${currentProject}/images`,
+            label: <Link href={`/projects/${currentProject}/images`}>{t('images.title')}</Link>
+          }
+        ]
+      },
+      {
+        key: `/projects/${currentProject}/distill`,
+        icon: <TokenOutlinedIcon fontSize="small" />,
+        label: <Link href={`/projects/${currentProject}/distill`}>{t('distill.title')}</Link>
+      },
+      {
+        key: `/projects/${currentProject}/questions`,
+        icon: <QuestionAnswerOutlinedIcon fontSize="small" />,
+        label: <Link href={`/projects/${currentProject}/questions`}>{t('questions.title')}</Link>
+      },
+      {
+        key: 'datasets',
+        icon: <DatasetOutlinedIcon fontSize="small" />,
+        label: t('datasets.management'),
+        children: [
+          {
+            key: `/projects/${currentProject}/datasets`,
+            label: (
+              <Link href={`/projects/${currentProject}/datasets`}>{t('datasets.singleTurn', '单轮问答数据集')}</Link>
+            )
+          },
+          {
+            key: `/projects/${currentProject}/multi-turn`,
+            label: <Link href={`/projects/${currentProject}/multi-turn`}>{t('datasets.multiTurn', '多轮对话数据集')}</Link>
+          },
+          {
+            key: `/projects/${currentProject}/image-datasets`,
+            label: (
+              <Link href={`/projects/${currentProject}/image-datasets`}>{t('datasets.imageQA', '图片问答数据集')}</Link>
+            )
+          }
+        ]
+      },
+      {
+        key: 'more',
+        icon: <MoreVertIcon fontSize="small" />,
+        label: t('common.more'),
+        children: [
+          {
+            key: `/projects/${currentProject}/settings`,
+            label: <Link href={`/projects/${currentProject}/settings`}>{t('settings.title')}</Link>
+          },
+          {
+            key: `/projects/${currentProject}/playground`,
+            label: <Link href={`/projects/${currentProject}/playground`}>{t('playground.title')}</Link>
+          },
+          {
+            key: '/dataset-square',
+            label: <Link href="/dataset-square">{t('datasetSquare.title')}</Link>
+          }
+        ]
+      }
+    ];
+  }, [currentProject, isProjectDetail, t]);
+
   return (
-    <>
-      <AppBar
-        component="nav"
-        position="sticky"
-        elevation={0}
-        color={theme.palette.mode === 'dark' ? 'transparent' : 'primary'}
-        sx={styles.getAppBarStyles(theme)}
-        style={{ borderRadius: 0, zIndex: 1200 }}
-        role="navigation"
-        aria-label={t('common.mainNavigation', 'Main navigation')}
-      >
-        <Toolbar sx={styles.toolbarStyles}>
-          {/* 左侧: 汉堡菜单(移动端) + Logo */}
-          <Box sx={styles.logoContainerStyles} onMouseEnter={() => isProjectDetail && setContextBarHovered(true)}>
-            {/* 汉堡菜单按钮 */}
-            {isProjectDetail && isMobile && (
-              <Tooltip title={t('common.menu', 'Menu')} placement="bottom">
-                <IconButton
-                  onClick={toggleDrawer}
-                  size="medium"
-                  aria-label={t('common.openMenu', 'Open navigation menu')}
-                  aria-expanded={drawerOpen}
-                  aria-controls="mobile-navigation-drawer"
-                  sx={styles.getHamburgerButtonStyles(theme)}
-                >
-                  <MenuIcon />
-                </IconButton>
-              </Tooltip>
-            )}
-
-            {/* Logo 组件 */}
-            <Logo theme={theme} />
-          </Box>
-
-          {/* 中间导航 - 仅桌面端 */}
-          {isProjectDetail && !isMobile && (
-            <NavigationTabs
-              theme={theme}
-              pathname={pathname}
-              currentProject={currentProject}
-              handleMenuOpen={handleMenuOpen}
-              handleMenuClose={handleMenuClose}
-            />
-          )}
-
-          {/* 右侧操作区 */}
-          <ActionButtons
-            theme={theme}
-            resolvedTheme={resolvedTheme}
-            toggleTheme={toggleTheme}
-            isProjectDetail={isProjectDetail}
-            currentProject={currentProject}
-          />
-        </Toolbar>
-      </AppBar>
-
-      {/* ContextBar - 在 Logo 或 ContextBar 悬浮时展示 */}
-      {isProjectDetail && contextBarHovered && (
-        <Box onMouseLeave={() => setContextBarHovered(false)}>
+    <Sider
+      collapsible
+      collapsed={collapsed}
+      width={210}
+      collapsedWidth={60}
+      trigger={null}
+      style={styles.getSiderStyles(theme)}
+    >
+      <Box sx={styles.siderContentStyles}>
+        {isProjectDetail && (
           <ContextBar
             projects={projects}
             currentProjectId={currentProject}
-            onMouseLeave={() => setContextBarHovered(false)}
+            sx={[styles.siderContextBarStyles, collapsed && styles.siderContextBarCollapsedStyles]}
           />
+        )}
+
+        {isProjectDetail && (
+          <Box sx={styles.siderMenuWrapperStyles}>
+            <Menu
+              mode="inline"
+              theme={theme.palette.mode === 'dark' ? 'dark' : 'light'}
+              items={menuItems}
+              selectedKeys={selectedKey ? [selectedKey] : []}
+              openKeys={openKeys}
+              onOpenChange={keys => setOpenKeys(keys)}
+              inlineCollapsed={collapsed}
+              inlineIndent={12}
+              style={styles.getSiderMenuStyles(theme)}
+            />
+          </Box>
+        )}
+
+        {!collapsed && isProjectDetail && (
+          <Box sx={styles.siderFooterStyles}>
+            <ActionButtons
+              theme={theme}
+              resolvedTheme={resolvedTheme}
+              toggleTheme={toggleTheme}
+              isProjectDetail={isProjectDetail}
+              currentProject={currentProject}
+            />
+          </Box>
+        )} 
+
+        {/* 折叠/展开按钮 */}
+        <Box
+          onClick={() => setCollapsed(!collapsed)}
+          sx={styles.getCollapseButtonContainerStyles(theme, collapsed)}
+        >
+          {collapsed
+            ? (
+              <Box
+                component="svg"
+                width={16}
+                height={16}
+                viewBox="0 0 1024 1024"
+                sx={styles.getCollapseButtonIconStyles(theme)}
+              >
+                <g stroke="none" strokeWidth="1" fill="none" fillRule="evenodd">
+                  <path fill="currentColor" d="m824.88889,170.66667l-625.77778,0a56.88889,56.88889 0 0 0 -56.88889,56.88889l0,568.88888a56.88889,56.88889 0 0 0 56.88889,56.88889l625.77778,0a56.88889,56.88889 0 0 0 56.88889,-56.88889l0,-568.88888a56.88889,56.88889 0 0 0 -56.88889,-56.88889zm0,597.33333a28.44444,28.44444 0 0 1 -28.44445,28.44444l-568.88888,0a28.44444,28.44444 0 0 1 -28.44445,-28.44444l0,-512a28.44444,28.44444 0 0 1 28.44445,-28.44444l568.88888,0a28.44444,28.44444 0 0 1 28.44445,28.44444l0,512z"/>
+                  <path fill="currentColor" d="m332.99998,220m49.84444,0l398.75557,0q49.84444,0 49.84444,32.33333l0,517.33339q0,32.33333 -49.84444,32.33333l-398.75557,0q-49.84444,0 -49.84444,-32.33333l0,-517.33339q0,-32.33333 49.84444,-32.33333z"/>
+                </g>
+              </Box>
+            )
+            : (
+              <Box sx={styles.collapseButtonContentStyles}>
+                {/* <CaretLeftOutlined className="text-[14px] text-[#70767F]" /> */}
+                <Box
+                  component="svg"
+                  width={16}
+                  height={16}
+                  viewBox="0 0 1024 1024"
+                  sx={styles.getCollapseButtonIconStyles(theme)}
+                >
+                  <g stroke="none" strokeWidth="1" fill="none" fillRule="evenodd">
+                    <path fill="currentColor" d="m824.88889,170.66667l-625.77778,0a56.88889,56.88889 0 0 0 -56.88889,56.88889l0,568.88888a56.88889,56.88889 0 0 0 56.88889,56.88889l625.77778,0a56.88889,56.88889 0 0 0 56.88889,-56.88889l0,-568.88888a56.88889,56.88889 0 0 0 -56.88889,-56.88889zm0,597.33333a28.44444,28.44444 0 0 1 -28.44445,28.44444l-568.88888,0a28.44444,28.44444 0 0 1 -28.44445,-28.44444l0,-512a28.44444,28.44444 0 0 1 28.44445,-28.44444l568.88888,0a28.44444,28.44444 0 0 1 28.44445,28.44444l0,512z"/>
+                    <path fill="currentColor" d="m332.99998,220m49.84444,0l398.75557,0q49.84444,0 49.84444,32.33333l0,517.33339q0,32.33333 -49.84444,32.33333l-398.75557,0q-49.84444,0 -49.84444,-32.33333l0,-517.33339q0,-32.33333 49.84444,-32.33333z"/>
+                  </g>
+                </Box>
+                <Box component="span" sx={styles.getCollapseButtonTextStyles(theme)}>
+                  收起侧边栏
+                </Box>
+              </Box>
+            )}
         </Box>
-      )}
-
-      {/* 移动端抽屉组件 */}
-      <MobileDrawer
-        theme={theme}
-        drawerOpen={drawerOpen}
-        toggleDrawer={toggleDrawer}
-        expandedMenu={expandedMenu}
-        toggleMobileSubmenu={toggleMobileSubmenu}
-        currentProject={currentProject}
-      />
-
-      {/* 桌面端菜单组件 */}
-      <DesktopMenus
-        theme={theme}
-        menuState={menuState}
-        isMenuOpen={isMenuOpen}
-        handleMenuClose={handleMenuClose}
-        currentProject={currentProject}
-      />
-    </>
+      </Box>
+    </Sider>
   );
 }

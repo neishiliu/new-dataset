@@ -194,12 +194,12 @@ export default function ModelSelect({
           <IconButton
             size="medium"
             sx={{
-              bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.69)',
+              bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.08)' : 'rgba(0, 0, 0, 0.15)',
               color: theme.palette.mode === 'dark' ? 'inherit' : 'white',
               borderRadius: 1.5,
               transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
               '&:hover': {
-                bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.35)'
+                bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.15)' : 'rgba(0, 0, 0, 0.35)'
               },
               ...(error && {
                 animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -245,7 +245,7 @@ export default function ModelSelect({
       <FormControl
         size={size}
         sx={{
-          minWidth: shouldShowFullSelect ? 200 : 0,
+          minWidth: shouldShowFullSelect ? 140 : 0,
           minHeight,
           opacity: shouldShowFullSelect ? 1 : 0,
           width: shouldShowFullSelect ? 'auto' : 0,
@@ -266,8 +266,8 @@ export default function ModelSelect({
           onOpen={() => setIsOpen(true)}
           onClose={() => setIsOpen(false)}
           sx={{
-            bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.2)',
-            color: theme.palette.mode === 'dark' ? 'inherit' : 'white',
+            bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.08)' : 'rgba(0, 0, 0, 0.2)',
+            color: theme.palette.mode === 'dark' ? 'inherit' : 'inherit',
             borderRadius: 1.5,
             '& .MuiSelect-select': {
               display: 'flex',
@@ -275,7 +275,7 @@ export default function ModelSelect({
               padding: '6px 32px 6px 12px'
             },
             '& .MuiSelect-icon': {
-              color: theme.palette.mode === 'dark' ? 'inherit' : 'white',
+              color: theme.palette.mode === 'dark' ? 'inherit' : 'inherit',
               right: '8px'
             },
             '& .MuiOutlinedInput-notchedOutline': {
@@ -285,7 +285,7 @@ export default function ModelSelect({
               borderColor: 'transparent'
             },
             '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-              borderColor: theme.palette.mode === 'dark' ? 'primary.main' : 'rgba(255, 255, 255, 0.5)'
+              borderColor: theme.palette.mode === 'dark' ? 'primary.main' : 'rgba(0, 0, 0, 0.5)'
             },
             minHeight: '36px'
           }}

@@ -26,10 +26,10 @@ export default function ActionButtons({ theme, resolvedTheme, toggleTheme, isPro
       {isProjectDetail && <TaskIcon theme={theme} projectId={currentProject} />}
 
       {/* Language Switcher - Always visible */}
-      <LanguageSwitcher />
+      {/* <LanguageSwitcher /> */}
 
       {/* Theme Toggle - Always visible */}
-      <Tooltip
+      {/* <Tooltip
         title={
           resolvedTheme === 'dark'
             ? t('theme.switchToLight', 'Switch to light mode')
@@ -52,7 +52,7 @@ export default function ActionButtons({ theme, resolvedTheme, toggleTheme, isPro
             <DarkModeOutlinedIcon fontSize="small" />
           )}
         </IconButton>
-      </Tooltip>
+      </Tooltip> */}
 
       {/* Documentation - Hide below xl */}
       {/* <Tooltip title={t('documentation')}>

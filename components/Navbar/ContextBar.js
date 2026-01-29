@@ -1,18 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  Box,
-  Chip,
-  Typography,
-  useTheme,
-  Menu,
-  MenuItem,
-  ListItemIcon,
-  ListItemText,
-  Paper,
-  Tooltip
-} from '@mui/material';
+import React from 'react';
+import { Box, Typography, useTheme, Paper } from '@mui/material';
+import { Select } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 import { useSetAtom } from 'jotai';
@@ -21,20 +11,15 @@ import { toast } from 'sonner';
 import axios from 'axios';
 
 // Icons
-import FolderIcon from '@mui/icons-material/Folder';
-import CheckIcon from '@mui/icons-material/Check';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 // 样式
 import * as styles from './contextBarStyles';
 
-export default function ContextBar({ projects = [], currentProjectId, onMouseLeave }) {
+export default function ContextBar({ projects = [], currentProjectId, sx }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
-
-  // State
-  const [projectMenuAnchor, setProjectMenuAnchor] = useState(null);
 
   // Jotai atoms
   const setConfigList = useSetAtom(modelConfigListAtom);
@@ -43,22 +28,14 @@ export default function ContextBar({ projects = [], currentProjectId, onMouseLea
   // Get current project
   const currentProject = projects.find(p => p.id === currentProjectId);
 
-  // Handlers
-  const handleProjectMenuOpen = event => {
-    event.preventDefault();
-    setProjectMenuAnchor(event.currentTarget);
-  };
-
-  const handleProjectMenuClose = () => {
-    setProjectMenuAnchor(null);
-    // 菜单关闭时，如果提供了 onMouseLeave 回调，则调用它
-    if (onMouseLeave) {
-      onMouseLeave();
-    }
-  };
-
   const handleProjectChange = async newProjectId => {
-    handleProjectMenuClose();
+    if (newProjectId === '__back_to_workspace') {
+      router.push('/');
+      return;
+    }
+    if (newProjectId === currentProjectId) {
+      return;
+    }
 
     try {
       // Fetch model config for new project
@@ -89,87 +66,34 @@ export default function ContextBar({ projects = [], currentProjectId, onMouseLea
       elevation={0}
       component="nav"
       aria-label={t('common.contextNavigation', 'Context navigation')}
-      sx={styles.getContextBarPaperStyles(theme)}
+      sx={[styles.getContextBarPaperStyles(theme), sx]}
     >
       <Box sx={styles.contextBarContainerStyles}>
-        {/* Project Selector */}
-        <Box sx={styles.selectorContainerStyles}>
-          <Typography variant="caption" sx={styles.labelTypographyStyles}>
-            {t('common.project', 'Project')}:
-          </Typography>
-          <Tooltip
-            title={currentProject?.name || t('projects.selectProject', 'Select Project')}
-            placement="bottom-start"
-            arrow
-          >
-            <Chip
-              icon={<FolderIcon fontSize="small" />}
-              label={
-                <Box sx={styles.chipLabelBoxStyles}>
-                  <Typography variant="body2" noWrap sx={styles.chipTextStyles}>
-                    {currentProject?.name || t('projects.selectProject', 'Select Project')}
-                  </Typography>
-                  <ArrowDropDownIcon fontSize="small" sx={styles.chipArrowStyles} />
+        <Select
+          showSearch
+          value={currentProjectId || undefined}
+          placeholder={t('projects.selectProject', 'Select Project')}
+          optionFilterProp="label"
+          options={[
+            {
+              value: '__back_to_workspace',
+              label: (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <ArrowBackIcon fontSize="small" />
+                  <Typography variant="body2">{t('projects.backToWorkspace', '返回项目空间')}</Typography>
                 </Box>
-              }
-              onClick={handleProjectMenuOpen}
-              clickable
-              variant="outlined"
-              size="medium"
-              sx={styles.getProjectChipStyles(theme)}
-              aria-label={t('projects.selectProject', 'Select project')}
-              aria-controls={projectMenuAnchor ? 'project-menu' : undefined}
-              aria-haspopup="true"
-              aria-expanded={Boolean(projectMenuAnchor)}
-            />
-          </Tooltip>
-        </Box>
+              )
+            },
+            ...projects.map(project => ({
+              value: project.id,
+              label: project.name
+            }))
+          ]}
+          onChange={handleProjectChange}
+          style={{ width: '100%' }}
+          popupMatchSelectWidth={false}
+        />
       </Box>
-
-      {/* Project Menu */}
-      <Menu
-        id="project-menu"
-        anchorEl={projectMenuAnchor}
-        open={Boolean(projectMenuAnchor)}
-        onClose={handleProjectMenuClose}
-        role="menu"
-        aria-label={t('projects.projectMenu', 'Project menu')}
-        PaperProps={{
-          elevation: 8,
-          sx: styles.getMenuPaperStyles(theme)
-        }}
-        transformOrigin={{ horizontal: 'left', vertical: 'top' }}
-        anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-        MenuListProps={{
-          'aria-labelledby': 'project-selector',
-          ...styles.menuListPropsStyles
-        }}
-      >
-        <Typography variant="caption" sx={styles.menuHeaderTypographyStyles}>
-          {t('projects.allProjects', 'All Projects')}
-        </Typography>
-        {projects.map((project, index) => (
-          <MenuItem
-            key={project.id}
-            onClick={() => handleProjectChange(project.id)}
-            selected={project.id === currentProjectId}
-            role="menuitem"
-            sx={styles.getMenuItemStyles(theme)}
-          >
-            <ListItemIcon sx={styles.menuItemIconStyles}>
-              {project.id === currentProjectId ? (
-                <CheckIcon fontSize="small" color="primary" />
-              ) : (
-                <FolderIcon fontSize="small" />
-              )}
-            </ListItemIcon>
-            <ListItemText
-              primary={project.name}
-              primaryTypographyProps={styles.getMenuItemTextPrimaryProps(project.id === currentProjectId)}
-            />
-          </MenuItem>
-        ))}
-      </Menu>
     </Paper>
   );
 }

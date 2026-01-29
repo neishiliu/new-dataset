@@ -372,3 +372,108 @@ export const getIconColorStyles = theme => ({
 export const getPrimaryIconColorStyles = theme => ({
   color: theme.palette.primary.main
 });
+
+// 侧边栏样式
+export const getSiderStyles = theme => ({
+  height: '100vh',
+  position: 'sticky',
+  top: 0,
+  left: 0,
+  borderRight: `1px solid ${theme.palette.divider}`,
+  background: '#fff',
+  transition: 'all 0.2s ease'
+});
+
+export const siderContentStyles = {
+  display: 'flex',
+  flexDirection: 'column',
+  height: '100%'
+};
+
+export const siderHeaderStyles = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  height: 64,
+  px: 1.5,
+  borderBottom: '1px solid transparent'
+};
+
+export const siderLogoStyles = {
+  display: 'flex',
+  alignItems: 'center',
+  overflow: 'hidden'
+};
+
+export const getSiderToggleButtonStyles = theme => ({
+  color: theme.palette.text.secondary,
+  borderRadius: 1,
+  '&:hover': {
+    color: theme.palette.text.primary,
+    bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'
+  }
+});
+
+export const siderMenuWrapperStyles = {
+  flex: 1,
+  overflowY: 'auto',
+};
+
+export const getSiderMenuStyles = theme => ({
+  background: 'transparent',
+  borderRight: 'none',
+  color: theme.palette.text.primary
+});
+
+export const siderFooterStyles = {
+  mt: 'auto',
+  p: 1.5,
+  borderTop: '1px solid transparent',
+};
+
+export const siderContextBarStyles = {
+  position: 'static',
+  top: 'auto',
+  left: 'auto',
+  width: '100%'
+};
+
+export const siderContextBarCollapsedStyles = {
+  display: 'none'
+};
+
+// 折叠/展开按钮容器样式
+export const getCollapseButtonContainerStyles = (theme, collapsed) => ({
+  width: '100%',
+  py: 3, // 24px
+  borderTop: `1px solid ${theme.palette.divider}`,
+  cursor: 'pointer',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  transition: 'all 0.3s ease-in-out',
+  ...(collapsed && {
+    mx: 'auto'
+  })
+});
+
+// 折叠/展开按钮内容样式
+export const collapseButtonContentStyles = {
+  width: '100%',
+  height: '100%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center'
+};
+
+// SVG 图标样式
+export const getCollapseButtonIconStyles = theme => ({
+  cursor: 'pointer',
+  color: theme.palette.text.secondary
+});
+
+// 折叠/展开按钮文字样式
+export const getCollapseButtonTextStyles = theme => ({
+  color: theme.palette.text.secondary,
+  ml: 2 // 16px
+});

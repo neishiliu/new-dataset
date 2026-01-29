@@ -309,6 +309,7 @@
     "deleteSuccess": "Project deleted successfully",
     "deleteFailed": "Failed to delete project",
     "backToHome": "Back to Home",
+    "backToWorkspace": "Back to Project Space",
     "deleteConfirmTitle": "Confirm Delete"
   },
   "textSplit": {
